@@ -54,19 +54,8 @@ int connect_vlc(VLC *vlc){
     return 1;
 }
 
-int convert_value(int value){
-    return (value * 256 +511)/1023;
-}
-
-int volume_vlc(VLC *vlc, int value){
-    // Add value to colume conversion
-    int volume = convert_value(value);
-
-    char command[32];
-
-    // Create command
-    int len = snprintf(command, sizeof(command),"volume %d\n", volume);
-
+//Send a message to VLC
+int vlc_send_message(VLC *vlc, char *command, int len){
     ssize_t sent = send(vlc->socket, command, len, MSG_NOSIGNAL);
 
     if (sent ==-1){
@@ -74,4 +63,27 @@ int volume_vlc(VLC *vlc, int value){
         return 0;
     }
     return 1;
+}
+
+int convert_value(int value){
+    return (value * 256 +511)/1023;
+}
+
+//Send a volume update to vlc
+int volume_vlc(VLC *vlc, int value){
+    int volume = convert_value(value);
+    char command[32];
+    
+    // Create command
+    int len = snprintf(command, sizeof(command),"volume %d\n", volume);
+
+    return vlc_send_message(vlc, command, len);
+}
+
+int pause_vlc(VLC *vlc){
+    return vlc_send_message(vlc, "pause", 6);
+}
+
+int play_vlc(VLC *vlc){
+    return vlc_send_message(vlc,"play", 5);
 }
