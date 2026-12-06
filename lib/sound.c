@@ -11,7 +11,7 @@ int start_vlc(VLC *vlc, char *dir){
                 ,"--no-one-instance"
                 ,"--no-video"
                 ,"--extraintf", "rc"
-                //,"--start-pause"
+                ,"--start-pause"
                 ,"--rc-host", str
                 ,dir, (char*)NULL);
             perror("VLC Launch error\n");
@@ -81,9 +81,9 @@ int volume_vlc(VLC *vlc, int value){
 }
 
 int pause_vlc(VLC *vlc){
-    return vlc_send_message(vlc, "pause", 6);
+    return vlc_send_message(vlc, "pause\n", 7);
 }
 
 int play_vlc(VLC *vlc){
-    return vlc_send_message(vlc,"play", 5);
+    return vlc_send_message(vlc,"play\n", 6);
 }
