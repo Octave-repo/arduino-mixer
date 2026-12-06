@@ -2,13 +2,23 @@
 #include "sound.h"
 #include "serial.h"
 
-int main(){
+int main(int argc, char **argv){
+    if (argc < 3){
+        printf("Not enough args.\n");
+        return 1;
+    }
+    if (argc > 3){
+        printf("Too many args.\n");
+        return 1;
+    }
+    
     char *device = "/dev/ttyUSB0";
+    
     VLC vlc_a = {.socket = -1, .pid = -1, .port = 4212};
     VLC vlc_b = {.socket = -1, .pid = -1, .port = 4213};
     
-    start_vlc(&vlc_a, "../../musique/pborg_ambiance");
-    start_vlc(&vlc_b, "../../musique/pborg_combat");
+    start_vlc(&vlc_a, argv[1]);
+    start_vlc(&vlc_b, argv[2]);
 
     int serial = serial_open(device);
     if (serial ==-1) return 1;
