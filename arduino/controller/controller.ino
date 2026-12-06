@@ -15,11 +15,11 @@ void loop() {
   current_state = digitalRead(button);
   int val = analogRead(pot);
 
-  //Serial.println(val);
-  if (previous_state == HIGH && current_state == LOW){
+  Serial.println(val);
+  /*if (previous_state == HIGH && current_state == LOW){
     Serial.println("BUTT");
-  }
+  }*/
   
   previous_state = current_state;
-  //delay(10);
+  delay(10);
 }
